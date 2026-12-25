@@ -1,0 +1,12 @@
+# to create a cluster with kind, run:
+# kind create cluster --name app --config kind/kind.yaml
+
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0 # pin if you want to match your old cluster
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 30080
+        protocol: TCP
